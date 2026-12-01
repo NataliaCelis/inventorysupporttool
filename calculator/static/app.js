@@ -5,8 +5,8 @@ if (new URLSearchParams(location.search).has("compact")) document.documentElemen
 // Phones: a narrow screen, and a touch screen (where focusing a search box pops up the keyboard).
 const PHONE = matchMedia("(max-width: 560px)").matches,
   TOUCH = matchMedia("(pointer: coarse)").matches;
-// Phones start the history on the last year; every other screen starts on all dates.
-const START_DATES = () => (PHONE ? { frame: "12" } : {});
+// Results always use the last year of data (the date controls are hidden).
+const START_DATES = () => ({ frame: "12" });
 const labels = {
   customer: "Customer",
   sku: "SKU",
@@ -1937,7 +1937,7 @@ async function changeFamily(f) {
   hideEmpty = saved ? saved.hideEmpty : true;
   setProducts([]);
   applied = [];
-  dates = saved ? saved.dates : START_DATES();
+  dates = START_DATES();
   loading = true;
   dirty = false;
   $("start").value = saved ? saved.start : "";
@@ -2397,13 +2397,7 @@ $("show-curve").onchange = (e) => {
 
 // ---------------------------------------------------------------------------------------
 // Dragging on the history chart and the time frame buttons set the Start and End Date.
-Charts.setRangeListener((range) => {
-  if (!range) return chooseDates({ frame: "all" });
-  // A chart's first and last weeks can reach past the dates it shows.
-  const start = range.start < result.start ? result.start : range.start,
-    end = range.end > result.end ? result.end : range.end;
-  chooseDates({ start, end });
-});
+// Dates are fixed to the last year, so dragging on the chart no longer changes them.
 for (const b of document.querySelectorAll("[data-frame]"))
   b.onclick = () => chooseDates({ frame: b.dataset.frame });
 

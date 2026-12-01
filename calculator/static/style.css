@@ -2985,3 +2985,12 @@ html.compact .sidebar.filters {
     overflow-y: auto;
   }
 }
+/* Dates are fixed to the last year: no time frame buttons, date pickers or drag-to-zoom. */
+.history-head .zoom-controls,
+#history-zoom-note,
+.zoom-band {
+  display: none;
+}
+.chart svg.zoomable {
+  cursor: default;
+}
