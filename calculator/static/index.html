@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inventory Decision Support Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/charts.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Inventory Decision Support</h1>
+        <span class="brand-sub">Stocking &amp; cost-to-serve analytics</span>
+      </div>
+      <nav class="appbar-actions" aria-label="Help">
+        <button type="button" id="glossary-open" class="ghost help-open" aria-haspopup="dialog">Glossary</button>
+        <button type="button" id="help-open" class="ghost help-open" aria-haspopup="dialog">How this works</button>
+      </nav>
+    </header>
+    <div class="shell">
+      <aside class="sidebar filters" aria-label="Analysis filters">
+        <div class="sidebar-group">
+          <span class="field-label">Segment</span>
+          <div class="families" aria-label="Product Family">
+              <button type="button" data-family="Containerboard" aria-pressed="true">
+                Containerboard</button
+              ><button type="button" data-family="Paperboard" aria-pressed="false">
+                Paperboard
+              </button>
+            </div>
+        </div>
+        <div id="selectors" class="sidebar-group"></div>
+        <details id="sku-scope" class="sku-scope" open hidden>
+          <summary><span>SKUs in this analysis</span><span id="sku-scope-count" class="sku-scope-count"></span></summary>
+          <input id="sku-scope-search" class="sku-scope-search" type="search" placeholder="Filter SKUs" aria-label="Filter SKUs in this analysis" hidden />
+          <ul id="sku-scope-list" class="sku-scope-list"></ul>
+        </details>
+        <div id="filter-error" class="error" role="alert"></div>
+      </aside>
+      <main class="canvas results">
+        <div class="workspace-bar">
+          <div id="context" class="context" hidden></div>
+          <span id="history-caption" class="workspace-dates mono"></span>
+          <div class="families period-toggle" role="group" aria-label="Cost to Serve period">
+            <button type="button" data-period="month" aria-pressed="true">Monthly</button
+            ><button type="button" data-period="quarter" aria-pressed="false">Quarterly</button>
+          </div>
+        </div>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="data-banner" class="banner" role="alert" hidden>
+          <span id="data-banner-text"></span>
+          <button type="button" id="data-banner-close" class="banner-close" aria-label="Dismiss">✕</button>
+        </div>
+        <section id="exec-strip" class="exec-strip" aria-label="Executive summary"></section>
+
+        <section class="panel chart-panel" aria-labelledby="historical-title">
+          <div class="section-head history-head">
+            <div>
+              <h2 id="historical-title">Order &amp; Inventory History</h2>
+              <p id="history-zoom-note" class="caption zoom-note">Drag across the chart to choose dates. Double-click it for all dates.</p>
+              <div id="history-legend" class="legend"></div>
+            </div>
+            <div class="zoom-controls">
+                <div class="families zoom-ranges" role="group" aria-label="Time frame">
+                  <button type="button" data-frame="3" aria-pressed="false">3M</button
+                  ><button type="button" data-frame="6" aria-pressed="false">6M</button
+                  ><button type="button" data-frame="12" aria-pressed="false">1Y</button
+                  ><button type="button" data-frame="all" aria-pressed="true">All</button>
+                </div>
+                <div class="dates">
+                  <div>
+                    <label for="start">Start Date</label><input id="start" type="date" required />
+                  </div>
+                  <div><label for="end">End Date</label><input id="end" type="date" required /></div>
+                  <button type="button" id="dates-reset" class="reset-button" aria-label="Reset dates to all available data" title="Reset dates to all available data">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+                  </button>
+                </div>
+                <div id="date-error" class="error" role="alert"></div>
+              </div>
+          </div>
+          <div id="history-chart" class="chart"></div>
+        </section>
+
+        <section class="panel analysis-panel" aria-labelledby="distribution-title">
+          <div class="analysis-chart">
+            <div class="section-head">
+              <div>
+                <h2 id="distribution-title">Demand Distribution</h2>
+                <p id="segment-label" class="caption zoom-note"></p>
+              </div>
+              <div id="demand-legend" class="legend"></div>
+              <div class="chart-settings-box">
+                <button
+                  type="button"
+                  id="chart-settings"
+                  class="chart-settings"
+                  aria-label="Distribution chart settings"
+                  title="Chart settings"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="chart-settings-popup"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.62l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.73 8.87a.48.48 0 0 0 .12.62l2.03 1.58c-.05.31-.08.63-.08.94s.02.63.07.94l-2.03 1.58a.49.49 0 0 0-.12.62l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.62l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"
+                    />
+                  </svg>
+                </button>
+                <div id="chart-settings-popup" class="chart-settings-popup" role="dialog" aria-labelledby="chart-settings-title" hidden>
+                  <div id="chart-settings-head" class="chart-settings-head">
+                    <h3 id="chart-settings-title">Chart settings</h3>
+                  </div>
+                  <label for="bin-size">Bin size</label>
+                  <div class="suffix">
+                    <input id="bin-size" type="text" inputmode="decimal" autocomplete="off" /><span>tons</span>
+                  </div>
+                  <input id="bin-size-slider" class="risk-slider" type="range" step="any" aria-label="Bin size slider" />
+                  <div class="slider-scale"><span id="bin-size-min"></span><span id="bin-size-max"></span></div>
+                  <label for="bandwidth">Curve smoothing</label>
+                  <div class="suffix">
+                    <input id="bandwidth" type="text" inputmode="decimal" autocomplete="off" /><span>tons</span>
+                  </div>
+                  <input id="bandwidth-slider" class="risk-slider" type="range" step="any" aria-label="Curve smoothing slider" />
+                  <div class="slider-scale"><span id="bandwidth-min"></span><span id="bandwidth-max"></span></div>
+                  <label class="check-setting"><input id="show-curve" type="checkbox" checked /> Show smooth curve</label>
+                  <div id="chart-settings-error" class="error" role="alert"></div>
+                  <div class="chart-settings-actions">
+                    <button type="button" id="chart-settings-reset" class="secondary">Use defaults</button>
+                    <button type="button" id="chart-settings-apply" class="primary">Apply</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="demand-chart" class="chart"></div>
+            <div id="demand-warning" class="data-warning" role="status" hidden></div>
+            <div id="demand-note" class="chart-note"></div>
+          </div>
+          <aside class="control-panel" aria-label="Simulation controls">
+            <h3>Simulation</h3>
+            <div class="demand-inputs">
+              <div>
+                <div class="label-row">
+                  <label for="horizon">Replenishment Frequency</label
+                  ><button
+                    type="button"
+                    class="info"
+                    id="horizon-help"
+                    aria-label="About Replenishment Frequency"
+                    aria-describedby="horizon-tip"
+                  >
+                    i</button
+                  ><span role="tooltip" id="horizon-tip" class="info-tip"
+                    >How many weeks the inventory must last before it is restocked. For 4 weeks, the tool looks at every 4-week stretch of past orders and sizes stock to cover them.</span
+                  >
+                </div>
+                <div class="suffix">
+                  <input id="horizon" type="text" value="6" inputmode="numeric" required /><span>weeks</span>
+                </div>
+                <input id="horizon-slider" class="risk-slider" type="range" min="1" max="12" step="1" value="6"
+                  aria-label="Replenishment Frequency slider" />
+                <div class="slider-scale"><span>1 week</span><span>12 weeks</span></div>
+              </div>
+              <div>
+                <div class="label-row">
+                  <label for="risk">Stockout Risk</label
+                  ><button
+                    type="button"
+                    class="info"
+                    id="risk-help"
+                    aria-label="About Stockout Risk"
+                    aria-describedby="risk-tip"
+                  >
+                    i</button
+                  ><span role="tooltip" id="risk-tip" class="info-tip"
+                    >How often you are willing to run out. 1% means stock is sized so customer orders exceed it in only about 1 of every 100 periods. Lower risk = more inventory = higher cost.</span
+                  >
+                </div>
+                <div class="suffix">
+                  <input id="risk" type="text" value="5" inputmode="decimal" required /><span>%</span>
+                </div>
+                <input id="risk-slider" class="risk-slider" type="range" min="0.5" max="25" step="0.5" value="5"
+                  aria-label="Stockout Risk slider" />
+                <div class="slider-scale"><span>0.5% · more stock</span><span>25% · less stock</span></div>
+              </div>
+            </div>
+            
+            <div id="demand-error" class="error" role="alert"></div>
+            <button type="button" id="breakdown-open" class="secondary breakdown-open" disabled>View SKU breakdown</button>
+          </aside>
+        </section>
+
+
+        <section class="panel cost-panel" aria-labelledby="cost-title">
+          <div class="section-head">
+            <div>
+              <h2 id="cost-title">Cost to Serve</h2>
+              <span id="as-of" class="caption"></span>
+            </div>
+          </div>
+          <div id="metrics"></div>
+          <ul id="cost-notes" class="cost-note"></ul>
+        </section>
+
+        <section class="panel scenario-panel" aria-labelledby="scenario-title">
+            <div class="section-head">
+              <div>
+                <h2 id="scenario-title">Scenario Comparison</h2>
+                <p class="caption">Four ways to pick an inventory level. Compare the cost of holding stock
+                  with the expected cost of running out.</p>
+              </div>
+              <div class="max-loss">
+                <label for="max-loss">Stockout loss limit</label>
+                <div class="suffix">
+                  <span>$</span><input id="max-loss" type="text" inputmode="decimal" value="5,000"
+                    autocomplete="off" /><span id="max-loss-unit">per month</span>
+                </div>
+              </div>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>Inventory Level</th>
+                    <th title="Monthly demand ÷ this inventory level">Used per Month</th>
+                    <th id="scenario-carry-head" title="The part of Cost to Serve that changes with the inventory level">Holding + Delayed Cash per month</th>
+                    <th id="scenario-cost-head" title="Holding + delayed cash + freight">Cost to Serve per month</th>
+                    <th>Stockout Risk</th>
+                    <th><button type="button" id="stockout-help" class="column-help" aria-describedby="stockout-tooltip"><span id="stockout-head">Expected Stockout Loss per week</span></button></th>
+                  </tr>
+                </thead>
+                <tbody id="scenario-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+        <div id="stockout-tooltip" class="column-tooltip" role="tooltip" tabindex="0" hidden></div>
+          <details class="panel sources" hidden>
+            <summary>Data Sources &amp; Calculation Details</summary>
+            <div id="sources"></div>
+          </details>
+      </main>
+    </div>
+    <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+      <div class="help-head">
+        <h2 id="help-title">How this tool works</h2>
+        <button type="button" id="help-close" class="secondary">Close</button>
+      </div>
+      <div class="help-body">
+        <p class="help-lead">This tool suggests how much inventory to keep and shows how much money
+          that could save.</p>
+        <ol class="help-steps">
+          <li><strong>Pick what to look at.</strong> Select one customer. All of its SKUs with inventory are
+            included unless you pick specific ones.</li>
+          <li><strong>Look at past orders.</strong> The tool learns how much is usually ordered each
+            week, using data from 2024 to 2026.</li>
+          <li><strong>Get a recommended inventory.</strong> It is the amount that covers almost
+            all orders over a replenishment period (6 weeks unless you change it). "Stockout Risk" is how
+            often you are OK with running short (5% by default, about 1 period in 20). Both are set under the
+            demand distribution chart.</li>
+          <li><strong>See the cost.</strong> Cost to Serve is what it costs each month (or quarter)
+            to store the stock, the money tied up in it, and shipping to the customer.</li>
+          <li><strong>See the savings.</strong> Potential Savings compares today's inventory with
+            the recommended amount. <span class="help-good">Green</span> = money saved;
+            <span class="help-bad">orange</span> = the recommendation needs more stock than
+            today.</li>
+        </ol>
+        <p class="help-callout">Numbers marked <span class="estimate-badge">Estimate</span> fill in
+          missing data with averages. Each result also shows a <strong>High / Medium / Low
+          confidence</strong> label, and customers with too little history are marked
+          <span class="low-data-badge">Low data</span>.</p>
+        <p class="caption">Money is rounded to the nearest $100 and weight to the nearest ton. See
+          the Glossary for the meaning of each term.</p>
+
+        <details class="help-more">
+          <summary>Show full details</summary>
+
+          <h3>Choosing customers and SKUs</h3>
+          <p>Customers with no orders at all in the data are not listed, because there is
+            no demand to base a recommendation on. Results cover <strong>one customer at a
+            time</strong>, and nothing is shown until a customer is selected. The SKU list shows the
+            SKUs of that customer. SKUs with no current inventory stay in the list but start
+            unchecked unless <strong>Hide SKUs with no current inventory</strong> is unchecked.</p>
+          <p><strong>Stockout Risk</strong> is the share of periods where orders may be more than
+            the recommended stock. <strong>Replenishment Frequency</strong> is how many weeks stock must last
+            before it is restocked. With a longer replenishment frequency, the tool looks at every run of that
+            many weeks.</p>
+
+          <h3>Customer orders</h3>
+          <ul>
+            <li><strong>Containerboard:</strong> tons shipped on <em>direct shipment</em> orders
+              from the warehouse to the customer, by the week the order was confirmed (January 2024 to
+              November 2026). Weeks with no orders count as zero. <em>Warehouse replenishment</em>
+              orders (the mill restocking the warehouse for that customer) are shown for context
+              only.</li>
+            <li><strong>Paperboard:</strong> customer orders are <em>Y47 release orders</em> (the
+              customer pulling stock out of the warehouse), by the week the order was created, January
+              2024 to November 2026. Only weeks with at least one release are counted. <em>Y46
+              manufacturing orders</em> (the mill restocking the warehouse) are shown for context
+              only. Only rolls, and only customers with an inventory program, are included.</li>
+          </ul>
+
+          <h3>Recommended inventory and confidence</h3>
+          <p>The tool fits a smooth curve to how much was ordered each week (or each holding
+            period). The recommended inventory is the level that covers orders in all but the
+            Stockout Risk share of periods. The gear above the chart changes the bin size (10 bars by default) and the
+            curve smoothing.</p>
+          <p>Confidence in the recommendation depends on how many weeks of order history are behind
+            it, compared with the Replenishment Frequency: <strong>High</strong> = at least a full year (52 weeks)
+            beyond the Replenishment Frequency, so every season is covered; <strong>Medium</strong> = at least 10
+            weeks beyond it; <strong>Low</strong> = less than that, which also shows a <strong>Not enough
+            data</strong> warning. With a 6-week Replenishment Frequency: <strong>High</strong> = 58 weeks or more,
+            <strong>Medium</strong> = 16 to 57 weeks, <strong>Low</strong> = under 16 weeks.</p>
+
+          <h3>Cost to Serve, per month or quarter</h3>
+          <ul>
+            <li><strong>Holding:</strong> $25 per ton in its first 30 days in the warehouse, then
+              $17.50 per ton for each later 30 days.</li>
+            <li><strong>Delayed cash:</strong> price per ton × 10% ÷ 12 for every 30 days held. This
+              is the interest lost while unpaid product sits.</li>
+            <li><strong>Freight:</strong> the Best Freight rate for the lanes this customer's
+              orders actually ship on (from the warehouse or mill they ship from, to the plant they
+              ship to), times the tons delivered that month. When one customer name covers several
+              plants, each lane is weighted by the tons it really carried in the last 120 days.</li>
+          </ul>
+          <p>A month's inventory is the average of its weekly snapshots. Added up over a ton's whole
+            time in the warehouse, these monthly costs equal the project's one-time formula. A
+            quarter is the sum of its three months.</p>
+          <p><em>Example:</em> 10 tons held 75 days (3 blocks) at $1,000/ton, $80/ton freight:
+            holding $250 + $175 + $175 = $600; delayed cash $83 × 3 = $250; freight $800. Total
+            $1,650.</p>
+          <p>The summary strip and the Cost to Serve table price today's and the recommended inventory
+            at the selection's average holding + delayed cash per ton per month. Freight is the same for both, because customers
+            receive the same tons. Potential Savings is the difference.</p>
+
+          <h3>Estimates for missing data</h3>
+          <p>When data is missing, the tool fills the gap and labels it
+            <span class="estimate-badge">Estimate</span>:</p>
+          <ul>
+            <li><strong>Price:</strong> this product's price from another month, then the customer's
+              average price, then the average price across all customers in the family.</li>
+            <li><strong>Freight:</strong> the average Best Freight rate of the product family when no
+              lane from a known mill exists.</li>
+            <li><strong>Inventory age:</strong> inventory with no recorded age gets the average
+              holding rate of the inventory that has one.</li>
+            <li><strong>Months without an inventory count</strong> use the nearest months that have
+              one; months outside the order data use the average monthly freight.</li>
+          </ul>
+          <p>Cost confidence depends on how much of the dollar amount is estimated:
+            <strong>High</strong> = under 10%, <strong>Medium</strong> = 10–40%,
+            <strong>Low</strong> = over 40%.</p>
+
+          <h3>Scenario Comparison</h3>
+          <ul>
+            <li><strong>Cost to Serve = Stockout Loss:</strong> the level where holding + delayed
+              cash equals the expected stockout loss. Freight is left out because it is the same at
+              every level.</li>
+            <li><strong>Stockout Loss &lt; limit:</strong> the smallest level that keeps the
+              expected stockout loss under the limit you type.</li>
+            <li><strong>Selected Stockout Risk:</strong> the recommended level.</li>
+            <li><strong>Current inventory:</strong> today's level.</li>
+          </ul>
+          <p><strong>Used per Month</strong> is monthly demand ÷ the inventory level.</p>
+
+          <h3>Stockout loss</h3>
+          <p>For each past week (or replenishment period) where orders were larger than the inventory
+            level, the shortfall in tons is multiplied by the lost profit per ton and then averaged:
+            35% of sales value, which is $350/ton for Containerboard and $525/ton for Paperboard. It
+            is converted to a month (52 ÷ 12 weeks) or a quarter (13 weeks).</p>
+        </details>
+      </div>
+    </dialog>
+    <dialog id="breakdown-dialog" class="help-dialog breakdown-dialog" aria-labelledby="breakdown-title">
+      <div class="help-head">
+        <div>
+          <h2 id="breakdown-title">SKU Breakdown</h2>
+          <p id="breakdown-caption" class="caption"></p>
+          <div id="breakdown-settings" class="breakdown-settings"></div>
+        </div>
+        <button type="button" id="breakdown-close" class="breakdown-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="breakdown-scroll">
+        <table class="ledger breakdown-table">
+          <thead id="breakdown-head"></thead>
+          <tbody id="breakdown-body"></tbody>
+        </table>
+      </div>
+      <p id="breakdown-note" class="breakdown-note"></p>
+    </dialog>
+    <dialog id="glossary-dialog" class="help-dialog" aria-labelledby="glossary-title">
+      <div class="help-head">
+        <h2 id="glossary-title">Glossary</h2>
+        <button type="button" id="glossary-close" class="secondary">Close</button>
+      </div>
+      <div class="help-body">
+        <input id="glossary-search" type="search" placeholder="Search terms" aria-label="Search glossary" />
+        <dl id="glossary-list" class="glossary">
+          <dt>Best Freight Report</dt><dd>Smurfit Westrock's list of the cheapest shipping rate per ton from each mill to each customer destination.</dd>
+          <dt>Break-even (Cost to Serve = Stockout Loss)</dt><dd>The inventory level where the monthly cost of holding stock equals the expected monthly cost of running out.</dd>
+          <dt>Confidence</dt><dd>How far to trust a number. High = plenty of recorded data; Medium = usable but partly estimated or limited history; Low = rough guide only.</dd>
+          <dt>Containerboard</dt><dd>Linerboard and medium rolls used to make corrugated boxes.</dd>
+          <dt>Cost to Serve</dt><dd>What it costs per month (or quarter) to serve a customer from warehouse stock: holding + delayed cash + freight.</dd>
+          <dt>Current inventory</dt><dd>Tons on hand on the latest inventory date in the selected range.</dd>
+          <dt>Customer orders (demand)</dt><dd>Tons customers take: direct-shipment tons for Containerboard, Y47 release orders for Paperboard.</dd>
+          <dt>Delayed cash</dt><dd>The interest lost while unpaid product sits in the warehouse: price per ton × 10% a year, charged per 30 days.</dd>
+          <dt>Demand distribution</dt><dd>The chart of how often each order size happened over a replenishment period, with a smooth curve fitted to it.</dd>
+          <dt>Estimate</dt><dd>A value filled in with an average because the real data is missing. Always marked with an orange "Estimate" tag.</dd>
+          <dt>Freight</dt><dd>Cost to ship tons from the mill to the customer, charged once per ton delivered.</dd>
+          <dt>Holding cost</dt><dd>Warehouse storage: $25 per ton in its first 30 days, then $17.50 per ton for each later 30 days.</dd>
+          <dt>Inventory used per month</dt><dd>Monthly demand ÷ inventory. 25% means about a quarter of the stock is used each month.</dd>
+          <dt>Inventory snapshot</dt><dd>A dated count of the tons on hand. Snapshots are mostly weekly.</dd>
+          <dt>Low data</dt><dd>A customer with fewer weeks of order data than the Replenishment Frequency plus 10 (16 weeks for a 6-week Replenishment Frequency), or with no inventory on record. Still selectable, but results are rough.</dd>
+          <dt>Paperboard</dt><dd>Solid bleached board (SBS) used for folding cartons, cups and printing.</dd>
+          <dt>Potential Savings</dt><dd>Current Cost to Serve minus the cost at the recommended inventory level.</dd>
+          <dt>Recommended inventory</dt><dd>The smallest stock level that covers customer orders in all but the chosen Stockout Risk share of periods.</dd>
+          <dt>Replenishment Frequency</dt><dd>How many weeks the inventory must last before it is restocked.</dd>
+          <dt>SKU</dt><dd>One specific product: grade and roll width for Containerboard; grade, caliper, roll width, recorded roll diameter and package type for Paperboard. Unknown dimensions remain separate from known variants.</dd>
+          <dt>Stockout</dt><dd>Running out: customer orders in a period are larger than the inventory on hand.</dd>
+          <dt>Stockout loss</dt><dd>The expected lost profit from stockouts: average shortfall tons × 35% of sales value ($350/ton Containerboard, $525/ton Paperboard).</dd>
+          <dt>Stockout Risk</dt><dd>How often you accept running out. 1% = about 1 period in 100.</dd>
+          <dt>Warehouse replenishment</dt><dd>Containerboard: the mill restocking the warehouse for a customer.</dd>
+          <dt>Y46 manufacturing order</dt><dd>Paperboard: the mill restocking the warehouse.</dd>
+          <dt>Y47 release order</dt><dd>Paperboard: a customer pulling stock out of the warehouse. This is Paperboard's customer demand.</dd>
+          <dt>30-day block</dt><dd>Inventory age counted in 30-day steps; any part of 30 days counts as a whole block.</dd>
+        </dl>
+      </div>
+    </dialog>
+  </body>
+</html>

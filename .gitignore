@@ -1,0 +1,17 @@
+inventory_snapshot_*.xlsx
+*.pkl
+_cache/
+~$*
+.DS_Store
+.idea/
+*.iml
+
+__pycache__/
+.venv/
+.venv-calculator/
+
+# Generated local audit reports.
+/Data Review/
+
+# Client release archives and native build output.
+/dist/

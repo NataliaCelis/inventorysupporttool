@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: inventorysupporttool
+    runtime: python
+    plan: free
+    buildCommand: pip install -r calculator/requirements.txt && python -m calculator build
+    startCommand: python -m calculator serve --host 0.0.0.0

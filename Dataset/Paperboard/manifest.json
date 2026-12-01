@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "family": "Paperboard",
+  "prepared_at": "2026-11-28T16:59:36.808741+00:00",
+  "tables": [
+    {
+      "table": "products",
+      "file": "sku_master.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "grade",
+        "width",
+        "caliper",
+        "diameter",
+        "package_type",
+        "grade_type"
+      ],
+      "schema": "CREATE TABLE products (\n family TEXT, customer TEXT, sku TEXT, grade TEXT, width TEXT, caliper TEXT,\n diameter TEXT, package_type TEXT, grade_type TEXT,\n PRIMARY KEY(family,customer,sku)\n) WITHOUT ROWID",
+      "rows": 55,
+      "sha256": "1ede41ee8bf722d688efd7993e00ee5089a00a2360cc43950edf395d8e25b19e"
+    },
+    {
+      "table": "provenance",
+      "file": "sources.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "measure",
+        "source"
+      ],
+      "schema": "CREATE TABLE provenance (family TEXT, customer TEXT, sku TEXT, day TEXT, measure TEXT, source TEXT,\n PRIMARY KEY(family,customer,sku,measure,day,source)) WITHOUT ROWID",
+      "rows": 19196,
+      "sha256": "e5525482e04ace1823b3fda9a5fc9e62de0a1344eddd36d1ea7ef12246c4add1"
+    },
+    {
+      "table": "order_load_summary",
+      "file": "order_load_summary.csv",
+      "columns": [
+        "family",
+        "order_type",
+        "outcome",
+        "lines",
+        "tons"
+      ],
+      "schema": "CREATE TABLE order_load_summary (family TEXT, order_type TEXT, outcome TEXT, lines INTEGER, tons REAL,\n PRIMARY KEY(family,order_type,outcome)) WITHOUT ROWID",
+      "rows": 2,
+      "sha256": "6581f707e3a09613d2dc10c07dc81e69f88172a7c49051277a7e465dcf3882ab"
+    },
+    {
+      "table": "program_membership",
+      "file": "program_membership.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "program_type",
+        "source"
+      ],
+      "schema": "CREATE TABLE program_membership (family TEXT, customer TEXT, sku TEXT, program_type TEXT, source TEXT,\n PRIMARY KEY(family,customer,sku,program_type)) WITHOUT ROWID",
+      "rows": 55,
+      "sha256": "5c757b403b747ba2dfa6bf19620c4d070400bb3d72b74253ae717b7017b2e752"
+    },
+    {
+      "table": "series",
+      "file": "order_activity.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "measure",
+        "tons"
+      ],
+      "schema": "CREATE TABLE series (\n family TEXT, customer TEXT, sku TEXT, day TEXT, measure TEXT, tons REAL NOT NULL,\n PRIMARY KEY(family,customer,sku,measure,day)\n) WITHOUT ROWID",
+      "rows": 10836,
+      "sha256": "5e54de485a4f61703ca1b1c3287f22945a7310d1a9f0a355228dc3e166035c53"
+    },
+    {
+      "table": "series",
+      "file": "inventory_history.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "measure",
+        "tons"
+      ],
+      "schema": "CREATE TABLE series (\n family TEXT, customer TEXT, sku TEXT, day TEXT, measure TEXT, tons REAL NOT NULL,\n PRIMARY KEY(family,customer,sku,measure,day)\n) WITHOUT ROWID",
+      "rows": 8360,
+      "sha256": "15191b2010dbc105c74c4881c7cd6dcc6af1f7a132eb747228f76dad22d080cc"
+    },
+    {
+      "table": "finance_age",
+      "file": "inventory_age_detail.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "bucket",
+        "tons"
+      ],
+      "schema": "CREATE TABLE finance_age (\n        family TEXT, customer TEXT, sku TEXT, day TEXT, bucket TEXT, tons REAL)",
+      "rows": 83600,
+      "sha256": "fa9fe0d59676bdf0404b427ce4faebf194e5e0fb2fb53781b69b7b32a745c5cd"
+    },
+    {
+      "table": "finance_lane_age",
+      "file": "inventory_locations.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "bucket",
+        "tons",
+        "whse",
+        "shipto"
+      ],
+      "schema": "CREATE TABLE finance_lane_age (\n        family TEXT, customer TEXT, sku TEXT, day TEXT, bucket TEXT, tons REAL, whse TEXT, shipto TEXT)",
+      "rows": 83600,
+      "sha256": "93b81f1ef1209094fa194d49d8016275d3adde1dbfb2d1eed61ebafeebcb3ef7"
+    },
+    {
+      "table": "finance_pb_route",
+      "file": "replenishment_routes.csv",
+      "columns": [
+        "customer",
+        "sku",
+        "day",
+        "tons",
+        "mill_city",
+        "warehouse",
+        "shipto"
+      ],
+      "schema": "CREATE TABLE finance_pb_route (\n        customer TEXT, sku TEXT, day TEXT, tons REAL, mill_city TEXT, warehouse TEXT, shipto TEXT)",
+      "rows": 55,
+      "sha256": "4737d41574021cce4bd08a24ff42732376ff58c91d8212a8362789d3077fe39d"
+    },
+    {
+      "table": "finance_pb_price",
+      "file": "selling_prices.csv",
+      "columns": [
+        "customer",
+        "grade",
+        "month",
+        "gross_sales",
+        "tons"
+      ],
+      "schema": "CREATE TABLE finance_pb_price (\n        customer TEXT, grade TEXT, month TEXT, gross_sales REAL, tons REAL,\n        PRIMARY KEY(customer,grade,month)) WITHOUT ROWID",
+      "rows": 803,
+      "sha256": "d955a8deadeffb4927cf33cc1accd4a6a9ee11fdc6fc4314cd13206c2c05a162"
+    },
+    {
+      "table": "ppb_unresolved",
+      "file": "unresolved_activity.csv",
+      "columns": [
+        "customer",
+        "day",
+        "grade",
+        "tons",
+        "source"
+      ],
+      "schema": "CREATE TABLE ppb_unresolved (customer TEXT, day TEXT, grade TEXT, tons REAL, source TEXT)",
+      "rows": 0,
+      "sha256": "dc153282d8f86bf45ba53e9cf4dfe51b595835f6bc1e0cc6618da4d04e1cb401"
+    },
+    {
+      "table": "finance_freight",
+      "file": "freight_rates.csv",
+      "columns": [
+        "family",
+        "customer",
+        "rate",
+        "exact_share",
+        "source"
+      ],
+      "schema": "CREATE TABLE finance_freight (family TEXT, customer TEXT, rate REAL, exact_share REAL,\n        source TEXT, PRIMARY KEY(family, customer)) WITHOUT ROWID",
+      "rows": 8,
+      "sha256": "7050b8d730fed5f1d386141135b4c73036b9e670066ded88268f7d3b005e39f9"
+    }
+  ],
+  "inputs": {
+    "generator": "scripts/make_demo_data.py",
+    "seed": 2005
+  },
+  "limitations": [
+    "All customers, products and numbers are invented demo data."
+  ],
+  "masters": {}
+}

@@ -1,0 +1,9 @@
+{
+  "key_order": ["grade", "width", "caliper", "diameter", "package_type"],
+  "missing_values": ["", "-", "nan", "none", "<na>", "null", "n/a", "(blank)"],
+  "text_dimensions": ["grade", "package_type"],
+  "forms": {
+    "Containerboard": {"Roll": ["grade", "width"]},
+    "Paperboard": {"Roll": ["grade", "caliper", "width"]}
+  }
+}

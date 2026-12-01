@@ -1,0 +1,8 @@
+{
+  "source": "User-provided SW exercise guidance: stockouts are lost sales, customers remain indefinitely, and lost profit is 35% of missed sales value.",
+  "profit_margin": 0.35,
+  "sales_value_per_ton": {
+    "Paperboard": 1500,
+    "Containerboard": 1000
+  }
+}

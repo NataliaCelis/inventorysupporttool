@@ -1,0 +1,56 @@
+customer,sku,day,tons,mill_city,warehouse,shipto
+Dunder Mifflin,grade=PK | width=20.5 | caliper=16 | diameter=60 | package_type=ROLLS,2026-11-26,270.615,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=CN | width=32.5 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,201.723,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=BO | width=41 | caliper=24 | diameter=60 | package_type=ROLLS,2026-11-26,151.9334,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=PK | width=38.5 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,355.5712,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=BO | width=23.75 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,247.3577,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=PK | width=26.75 | caliper=16 | diameter=60 | package_type=ROLLS,2026-11-26,149.6855,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=QI | width=26.75 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,204.535,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=EO | width=26.75 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,166.7308,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=QI | width=23.75 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,139.0362,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=EO | width=26.75 | caliper=14 | diameter=72 | package_type=ROLLS,2026-11-26,184.0917,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=PK | width=23.75 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,307.4951,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=CN | width=32.5 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,296.9065,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=AT | width=32.5 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,111.015,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Dunder Mifflin,grade=EO | width=23.75 | caliper=18 | diameter=60 | package_type=ROLLS,2026-11-26,333.3038,"NASHUA, NH",LOFTON WHSE,DM SCRANTON PLANT
+Wernham Hogg,grade=BO | width=29.375 | caliper=14 | diameter=72 | package_type=ROLLS,2026-11-26,193.2152,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=DW | width=32.5 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,245.5564,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=DW | width=26.75 | caliper=18 | diameter=72 | package_type=ROLLS,2026-11-26,104.8958,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=QI | width=29.375 | caliper=18 | diameter=72 | package_type=ROLLS,2026-11-26,186.8275,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=BO | width=20.5 | caliper=24 | diameter=60 | package_type=ROLLS,2026-11-26,100.1411,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=BO | width=32.5 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,75.5058,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=CN | width=41 | caliper=18 | diameter=60 | package_type=ROLLS,2026-11-26,297.7135,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Wernham Hogg,grade=CN | width=32.5 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,76.1447,"NASHUA, NH",NJ WHSE,WH SLOUGH PLANT
+Michael Scott Paper Company,grade=CN | width=26.75 | caliper=18 | diameter=72 | package_type=ROLLS,2026-11-26,235.3249,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Michael Scott Paper Company,grade=PK | width=26.75 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,102.7038,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Michael Scott Paper Company,grade=EO | width=38.5 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,95.4273,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Michael Scott Paper Company,grade=EO | width=41 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,135.7204,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Michael Scott Paper Company,grade=PK | width=32.5 | caliper=16 | diameter=60 | package_type=ROLLS,2026-11-26,149.5065,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Michael Scott Paper Company,grade=CN | width=32.5 | caliper=18 | diameter=60 | package_type=ROLLS,2026-11-26,194.0154,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Michael Scott Paper Company,grade=CN | width=29.375 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,127.3017,"NASHUA, NH",LOFTON WHSE,MSP SCRANTON
+Schrute Farms,grade=AT | width=41 | caliper=18 | diameter=72 | package_type=ROLLS,2026-11-26,153.8198,"NASHUA, NH",LOFTON WHSE,SCHRUTE HONESDALE
+Schrute Farms,grade=AT | width=32.5 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,227.8436,"NASHUA, NH",LOFTON WHSE,SCHRUTE HONESDALE
+Schrute Farms,grade=PK | width=23.75 | caliper=16 | diameter=60 | package_type=ROLLS,2026-11-26,164.7849,"NASHUA, NH",LOFTON WHSE,SCHRUTE HONESDALE
+Schrute Farms,grade=BO | width=20.5 | caliper=24 | diameter=60 | package_type=ROLLS,2026-11-26,111.9649,"NASHUA, NH",LOFTON WHSE,SCHRUTE HONESDALE
+Schrute Farms,grade=BO | width=29.375 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,148.084,"NASHUA, NH",LOFTON WHSE,SCHRUTE HONESDALE
+Schrute Farms,grade=PK | width=38.5 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,153.5029,"NASHUA, NH",LOFTON WHSE,SCHRUTE HONESDALE
+Scranton White Pages,grade=CN | width=47.5 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,98.2192,"NASHUA, NH",LOFTON WHSE,SWP SCRANTON
+Scranton White Pages,grade=AT | width=41 | caliper=16 | diameter=60 | package_type=ROLLS,2026-11-26,92.256,"NASHUA, NH",LOFTON WHSE,SWP SCRANTON
+Scranton White Pages,grade=BO | width=47.5 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,152.6867,"NASHUA, NH",LOFTON WHSE,SWP SCRANTON
+Scranton White Pages,grade=AT | width=20.5 | caliper=14 | diameter=72 | package_type=ROLLS,2026-11-26,167.0141,"NASHUA, NH",LOFTON WHSE,SWP SCRANTON
+Scranton White Pages,grade=AT | width=23.75 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,249.824,"NASHUA, NH",LOFTON WHSE,SWP SCRANTON
+Utica Paper Co.,grade=AT | width=41 | caliper=16 | diameter=72 | package_type=ROLLS,2026-11-26,58.4569,"NASHUA, NH",NE WHSE,UTICA NY PLANT
+Utica Paper Co.,grade=QI | width=41 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,69.8753,"NASHUA, NH",NE WHSE,UTICA NY PLANT
+Utica Paper Co.,grade=AT | width=29.375 | caliper=18 | diameter=60 | package_type=ROLLS,2026-11-26,44.003,"NASHUA, NH",NE WHSE,UTICA NY PLANT
+Utica Paper Co.,grade=AT | width=20.5 | caliper=14 | diameter=72 | package_type=ROLLS,2026-11-26,66.7585,"NASHUA, NH",NE WHSE,UTICA NY PLANT
+Utica Paper Co.,grade=PK | width=26.75 | caliper=24 | diameter=72 | package_type=ROLLS,2026-11-26,212.565,"NASHUA, NH",NE WHSE,UTICA NY PLANT
+Utica Paper Co.,grade=PK | width=41 | caliper=14 | diameter=72 | package_type=ROLLS,2026-11-26,148.3413,"NASHUA, NH",NE WHSE,UTICA NY PLANT
+Prince Family Paper,grade=EO | width=23.75 | caliper=24 | diameter=60 | package_type=ROLLS,2026-11-26,52.8105,"NASHUA, NH",NE WHSE,PRINCE NASHUA
+Prince Family Paper,grade=BO | width=41 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,141.5378,"NASHUA, NH",NE WHSE,PRINCE NASHUA
+Prince Family Paper,grade=PK | width=23.75 | caliper=16 | diameter=60 | package_type=ROLLS,2026-11-26,177.9634,"NASHUA, NH",NE WHSE,PRINCE NASHUA
+Prince Family Paper,grade=BO | width=26.75 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,72.5575,"NASHUA, NH",NE WHSE,PRINCE NASHUA
+Prince Family Paper,grade=EO | width=32.5 | caliper=18 | diameter=72 | package_type=ROLLS,2026-11-26,75.1308,"NASHUA, NH",NE WHSE,PRINCE NASHUA
+Vance Refrigeration,grade=CN | width=29.375 | caliper=20 | diameter=60 | package_type=ROLLS,2026-11-26,63.4424,"NASHUA, NH",LOFTON WHSE,VANCE SCRANTON
+Vance Refrigeration,grade=AT | width=29.375 | caliper=14 | diameter=60 | package_type=ROLLS,2026-11-26,165.8247,"NASHUA, NH",LOFTON WHSE,VANCE SCRANTON
+Vance Refrigeration,grade=AT | width=41 | caliper=20 | diameter=72 | package_type=ROLLS,2026-11-26,130.2462,"NASHUA, NH",LOFTON WHSE,VANCE SCRANTON
+Vance Refrigeration,grade=AT | width=26.75 | caliper=18 | diameter=72 | package_type=ROLLS,2026-11-26,80.4868,"NASHUA, NH",LOFTON WHSE,VANCE SCRANTON

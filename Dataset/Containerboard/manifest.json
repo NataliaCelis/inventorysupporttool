@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "family": "Containerboard",
+  "prepared_at": "2026-11-28T16:59:31.916691+00:00",
+  "tables": [
+    {
+      "table": "products",
+      "file": "sku_master.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "grade",
+        "width",
+        "caliper",
+        "diameter",
+        "package_type",
+        "grade_type"
+      ],
+      "schema": "CREATE TABLE products (\n family TEXT, customer TEXT, sku TEXT, grade TEXT, width TEXT, caliper TEXT,\n diameter TEXT, package_type TEXT, grade_type TEXT,\n PRIMARY KEY(family,customer,sku)\n) WITHOUT ROWID",
+      "rows": 77,
+      "sha256": "0ab796731eece2724c5f2055505176e41f0595ca682187b5039a41e48b8d66a8"
+    },
+    {
+      "table": "provenance",
+      "file": "sources.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "measure",
+        "source"
+      ],
+      "schema": "CREATE TABLE provenance (family TEXT, customer TEXT, sku TEXT, day TEXT, measure TEXT, source TEXT,\n PRIMARY KEY(family,customer,sku,measure,day,source)) WITHOUT ROWID",
+      "rows": 27214,
+      "sha256": "a2cb411952a0434c1b6be9f7cfb778878edd0fca201149309b83a2178f470b06"
+    },
+    {
+      "table": "order_load_summary",
+      "file": "order_load_summary.csv",
+      "columns": [
+        "family",
+        "order_type",
+        "outcome",
+        "lines",
+        "tons"
+      ],
+      "schema": "CREATE TABLE order_load_summary (family TEXT, order_type TEXT, outcome TEXT, lines INTEGER, tons REAL,\n PRIMARY KEY(family,order_type,outcome)) WITHOUT ROWID",
+      "rows": 2,
+      "sha256": "e957b5a5f81ba917957a7047ef6b2c38b04014989ad4accb981f6185df3c64e6"
+    },
+    {
+      "table": "program_membership",
+      "file": "program_membership.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "program_type",
+        "source"
+      ],
+      "schema": "CREATE TABLE program_membership (family TEXT, customer TEXT, sku TEXT, program_type TEXT, source TEXT,\n PRIMARY KEY(family,customer,sku,program_type)) WITHOUT ROWID",
+      "rows": 0,
+      "sha256": "93f656f68f61a6a4c7565fa2a7eb1ecec64236097d4fc4b28a3594300411bb84"
+    },
+    {
+      "table": "series",
+      "file": "order_activity.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "measure",
+        "tons"
+      ],
+      "schema": "CREATE TABLE series (\n family TEXT, customer TEXT, sku TEXT, day TEXT, measure TEXT, tons REAL NOT NULL,\n PRIMARY KEY(family,customer,sku,measure,day)\n) WITHOUT ROWID",
+      "rows": 15510,
+      "sha256": "8b2629095d88d086424cbb920f2c36656791d28c8ad80765179897f87c55b6c0"
+    },
+    {
+      "table": "series",
+      "file": "inventory_history.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "measure",
+        "tons"
+      ],
+      "schema": "CREATE TABLE series (\n family TEXT, customer TEXT, sku TEXT, day TEXT, measure TEXT, tons REAL NOT NULL,\n PRIMARY KEY(family,customer,sku,measure,day)\n) WITHOUT ROWID",
+      "rows": 11704,
+      "sha256": "7a1e03e7da13b8fd748d3c656d9555a501bf54a881687570d382f6319169aa82"
+    },
+    {
+      "table": "finance_age",
+      "file": "inventory_age_detail.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "bucket",
+        "tons"
+      ],
+      "schema": "CREATE TABLE finance_age (\n        family TEXT, customer TEXT, sku TEXT, day TEXT, bucket TEXT, tons REAL)",
+      "rows": 81928,
+      "sha256": "bda9c918bdcbc9439179a0660d773198a241d945fb9823996ebb25b257f4e2a6"
+    },
+    {
+      "table": "finance_lane_age",
+      "file": "inventory_locations.csv",
+      "columns": [
+        "family",
+        "customer",
+        "sku",
+        "day",
+        "bucket",
+        "tons",
+        "whse",
+        "shipto"
+      ],
+      "schema": "CREATE TABLE finance_lane_age (\n        family TEXT, customer TEXT, sku TEXT, day TEXT, bucket TEXT, tons REAL, whse TEXT, shipto TEXT)",
+      "rows": 81928,
+      "sha256": "832c568cac9b35a62ec0093833f2f0695f942648e21e87f76ce677388cb47ea8"
+    },
+    {
+      "table": "finance_ctb_origin",
+      "file": "mill_inventory_reference.csv",
+      "columns": [
+        "customer",
+        "sku",
+        "day",
+        "bucket",
+        "tons",
+        "whse",
+        "shipto",
+        "mill",
+        "mill_city"
+      ],
+      "schema": "CREATE TABLE finance_ctb_origin (\n        customer TEXT, sku TEXT, day TEXT, bucket TEXT, tons REAL, whse TEXT, shipto TEXT, mill TEXT, mill_city TEXT)",
+      "rows": 77,
+      "sha256": "ddc6a3fca7b216d946e6677ac64ae02f3877266e1d48022a31707cf14b70a6db"
+    },
+    {
+      "table": "finance_ctb_price",
+      "file": "selling_prices.csv",
+      "columns": [
+        "customer",
+        "shipto",
+        "grade",
+        "width",
+        "month",
+        "price_tons",
+        "tons"
+      ],
+      "schema": "CREATE TABLE finance_ctb_price (\n        customer TEXT, shipto TEXT, grade TEXT, width TEXT, month TEXT,\n        price_tons REAL, tons REAL, PRIMARY KEY (customer,shipto,grade,width,month)\n    ) WITHOUT ROWID",
+      "rows": 2330,
+      "sha256": "6306cbdf06980e331f20c4984f524b9acb71b8dad9fab1eb76f83a69045bfff8"
+    },
+    {
+      "table": "ctb_unresolved",
+      "file": "unresolved_activity.csv",
+      "columns": [
+        "customer",
+        "day",
+        "grade",
+        "tons",
+        "source"
+      ],
+      "schema": "CREATE TABLE ctb_unresolved (customer TEXT, day TEXT, grade TEXT, tons REAL, source TEXT)",
+      "rows": 0,
+      "sha256": "dc153282d8f86bf45ba53e9cf4dfe51b595835f6bc1e0cc6618da4d04e1cb401"
+    },
+    {
+      "table": "finance_freight",
+      "file": "freight_rates.csv",
+      "columns": [
+        "family",
+        "customer",
+        "rate",
+        "exact_share",
+        "source"
+      ],
+      "schema": "CREATE TABLE finance_freight (family TEXT, customer TEXT, rate REAL, exact_share REAL,\n        source TEXT, PRIMARY KEY(family, customer)) WITHOUT ROWID",
+      "rows": 10,
+      "sha256": "2cbee028d90f9a45ebcf7bc1b0240f933ae1afe92283f52d08929728fa04dc3a"
+    }
+  ],
+  "inputs": {
+    "generator": "scripts/make_demo_data.py",
+    "seed": 2005
+  },
+  "limitations": [
+    "All customers, products and numbers are invented demo data."
+  ],
+  "masters": {}
+}

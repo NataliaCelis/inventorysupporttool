@@ -1,0 +1,102 @@
+family,sku,grade_type,grade,width,caliper,diameter,package_type
+Containerboard,grade=BKR40 | width=38.5,,BKR40,38.5,,,
+Containerboard,grade=BKR40 | width=42,,BKR40,42,,,
+Containerboard,grade=BKR40 | width=54,,BKR40,54,,,
+Containerboard,grade=BKR40 | width=66.5,,BKR40,66.5,,,
+Containerboard,grade=BKR40 | width=84.125,,BKR40,84.125,,,
+Containerboard,grade=KL26 | width=38.5,,KL26,38.5,,,
+Containerboard,grade=KL26 | width=42,,KL26,42,,,
+Containerboard,grade=KL26 | width=56.625,,KL26,56.625,,,
+Containerboard,grade=KL26 | width=66.5,,KL26,66.5,,,
+Containerboard,grade=KL26 | width=72,,KL26,72,,,
+Containerboard,grade=KL33 | width=38.5,,KL33,38.5,,,
+Containerboard,grade=KL33 | width=48.25,,KL33,48.25,,,
+Containerboard,grade=KL33 | width=66.5,,KL33,66.5,,,
+Containerboard,grade=KL33 | width=72,,KL33,72,,,
+Containerboard,grade=KL33 | width=84.125,,KL33,84.125,,,
+Containerboard,grade=KL42 | width=38.5,,KL42,38.5,,,
+Containerboard,grade=KL42 | width=42,,KL42,42,,,
+Containerboard,grade=KL42 | width=54,,KL42,54,,,
+Containerboard,grade=KL42 | width=56.625,,KL42,56.625,,,
+Containerboard,grade=KL42 | width=66.5,,KL42,66.5,,,
+Containerboard,grade=KL42 | width=72,,KL42,72,,,
+Containerboard,grade=KL42 | width=84.125,,KL42,84.125,,,
+Containerboard,grade=KL42 | width=96,,KL42,96,,,
+Containerboard,grade=MD23 | width=42,,MD23,42,,,
+Containerboard,grade=MD23 | width=48.25,,MD23,48.25,,,
+Containerboard,grade=MD23 | width=56.625,,MD23,56.625,,,
+Containerboard,grade=MD23 | width=66.5,,MD23,66.5,,,
+Containerboard,grade=MD23 | width=72,,MD23,72,,,
+Containerboard,grade=MD26 | width=38.5,,MD26,38.5,,,
+Containerboard,grade=MD26 | width=42,,MD26,42,,,
+Containerboard,grade=MD26 | width=48.25,,MD26,48.25,,,
+Containerboard,grade=MD26 | width=54,,MD26,54,,,
+Containerboard,grade=MD26 | width=56.625,,MD26,56.625,,,
+Containerboard,grade=MD26 | width=66.5,,MD26,66.5,,,
+Containerboard,grade=MD26 | width=96,,MD26,96,,,
+Containerboard,grade=WTL35 | width=38.5,,WTL35,38.5,,,
+Containerboard,grade=WTL35 | width=42,,WTL35,42,,,
+Containerboard,grade=WTL35 | width=48.25,,WTL35,48.25,,,
+Containerboard,grade=WTL35 | width=56.625,,WTL35,56.625,,,
+Containerboard,grade=WTL35 | width=60,,WTL35,60,,,
+Containerboard,grade=WTL35 | width=84.125,,WTL35,84.125,,,
+Containerboard,grade=WTL35 | width=96,,WTL35,96,,,
+Containerboard,grade=WTL42 | width=38.5,,WTL42,38.5,,,
+Containerboard,grade=WTL42 | width=42,,WTL42,42,,,
+Containerboard,grade=WTL42 | width=54,,WTL42,54,,,
+Containerboard,grade=WTL42 | width=60,,WTL42,60,,,
+Containerboard,grade=WTL42 | width=72,,WTL42,72,,,
+Containerboard,grade=WTL42 | width=84.125,,WTL42,84.125,,,
+Containerboard,grade=WTL42 | width=96,,WTL42,96,,,
+Paperboard,grade=AT | width=20.5 | caliper=14 | diameter=72 | package_type=ROLLS,,AT,20.5,14,72,ROLLS
+Paperboard,grade=AT | width=23.75 | caliper=24 | diameter=72 | package_type=ROLLS,,AT,23.75,24,72,ROLLS
+Paperboard,grade=AT | width=26.75 | caliper=18 | diameter=72 | package_type=ROLLS,,AT,26.75,18,72,ROLLS
+Paperboard,grade=AT | width=29.375 | caliper=14 | diameter=60 | package_type=ROLLS,,AT,29.375,14,60,ROLLS
+Paperboard,grade=AT | width=29.375 | caliper=18 | diameter=60 | package_type=ROLLS,,AT,29.375,18,60,ROLLS
+Paperboard,grade=AT | width=32.5 | caliper=14 | diameter=60 | package_type=ROLLS,,AT,32.5,14,60,ROLLS
+Paperboard,grade=AT | width=32.5 | caliper=20 | diameter=60 | package_type=ROLLS,,AT,32.5,20,60,ROLLS
+Paperboard,grade=AT | width=41 | caliper=16 | diameter=60 | package_type=ROLLS,,AT,41,16,60,ROLLS
+Paperboard,grade=AT | width=41 | caliper=16 | diameter=72 | package_type=ROLLS,,AT,41,16,72,ROLLS
+Paperboard,grade=AT | width=41 | caliper=18 | diameter=72 | package_type=ROLLS,,AT,41,18,72,ROLLS
+Paperboard,grade=AT | width=41 | caliper=20 | diameter=72 | package_type=ROLLS,,AT,41,20,72,ROLLS
+Paperboard,grade=BO | width=20.5 | caliper=24 | diameter=60 | package_type=ROLLS,,BO,20.5,24,60,ROLLS
+Paperboard,grade=BO | width=23.75 | caliper=24 | diameter=72 | package_type=ROLLS,,BO,23.75,24,72,ROLLS
+Paperboard,grade=BO | width=26.75 | caliper=20 | diameter=72 | package_type=ROLLS,,BO,26.75,20,72,ROLLS
+Paperboard,grade=BO | width=29.375 | caliper=14 | diameter=72 | package_type=ROLLS,,BO,29.375,14,72,ROLLS
+Paperboard,grade=BO | width=29.375 | caliper=24 | diameter=72 | package_type=ROLLS,,BO,29.375,24,72,ROLLS
+Paperboard,grade=BO | width=32.5 | caliper=20 | diameter=72 | package_type=ROLLS,,BO,32.5,20,72,ROLLS
+Paperboard,grade=BO | width=41 | caliper=14 | diameter=60 | package_type=ROLLS,,BO,41,14,60,ROLLS
+Paperboard,grade=BO | width=41 | caliper=24 | diameter=60 | package_type=ROLLS,,BO,41,24,60,ROLLS
+Paperboard,grade=BO | width=47.5 | caliper=14 | diameter=60 | package_type=ROLLS,,BO,47.5,14,60,ROLLS
+Paperboard,grade=CN | width=26.75 | caliper=18 | diameter=72 | package_type=ROLLS,,CN,26.75,18,72,ROLLS
+Paperboard,grade=CN | width=29.375 | caliper=20 | diameter=60 | package_type=ROLLS,,CN,29.375,20,60,ROLLS
+Paperboard,grade=CN | width=29.375 | caliper=20 | diameter=72 | package_type=ROLLS,,CN,29.375,20,72,ROLLS
+Paperboard,grade=CN | width=32.5 | caliper=14 | diameter=60 | package_type=ROLLS,,CN,32.5,14,60,ROLLS
+Paperboard,grade=CN | width=32.5 | caliper=18 | diameter=60 | package_type=ROLLS,,CN,32.5,18,60,ROLLS
+Paperboard,grade=CN | width=32.5 | caliper=20 | diameter=60 | package_type=ROLLS,,CN,32.5,20,60,ROLLS
+Paperboard,grade=CN | width=32.5 | caliper=24 | diameter=72 | package_type=ROLLS,,CN,32.5,24,72,ROLLS
+Paperboard,grade=CN | width=41 | caliper=18 | diameter=60 | package_type=ROLLS,,CN,41,18,60,ROLLS
+Paperboard,grade=CN | width=47.5 | caliper=14 | diameter=60 | package_type=ROLLS,,CN,47.5,14,60,ROLLS
+Paperboard,grade=DW | width=26.75 | caliper=18 | diameter=72 | package_type=ROLLS,,DW,26.75,18,72,ROLLS
+Paperboard,grade=DW | width=32.5 | caliper=20 | diameter=72 | package_type=ROLLS,,DW,32.5,20,72,ROLLS
+Paperboard,grade=EO | width=23.75 | caliper=18 | diameter=60 | package_type=ROLLS,,EO,23.75,18,60,ROLLS
+Paperboard,grade=EO | width=23.75 | caliper=24 | diameter=60 | package_type=ROLLS,,EO,23.75,24,60,ROLLS
+Paperboard,grade=EO | width=26.75 | caliper=14 | diameter=72 | package_type=ROLLS,,EO,26.75,14,72,ROLLS
+Paperboard,grade=EO | width=26.75 | caliper=20 | diameter=72 | package_type=ROLLS,,EO,26.75,20,72,ROLLS
+Paperboard,grade=EO | width=32.5 | caliper=18 | diameter=72 | package_type=ROLLS,,EO,32.5,18,72,ROLLS
+Paperboard,grade=EO | width=38.5 | caliper=24 | diameter=72 | package_type=ROLLS,,EO,38.5,24,72,ROLLS
+Paperboard,grade=EO | width=41 | caliper=14 | diameter=60 | package_type=ROLLS,,EO,41,14,60,ROLLS
+Paperboard,grade=PK | width=20.5 | caliper=16 | diameter=60 | package_type=ROLLS,,PK,20.5,16,60,ROLLS
+Paperboard,grade=PK | width=23.75 | caliper=16 | diameter=60 | package_type=ROLLS,,PK,23.75,16,60,ROLLS
+Paperboard,grade=PK | width=23.75 | caliper=24 | diameter=72 | package_type=ROLLS,,PK,23.75,24,72,ROLLS
+Paperboard,grade=PK | width=26.75 | caliper=16 | diameter=60 | package_type=ROLLS,,PK,26.75,16,60,ROLLS
+Paperboard,grade=PK | width=26.75 | caliper=20 | diameter=60 | package_type=ROLLS,,PK,26.75,20,60,ROLLS
+Paperboard,grade=PK | width=26.75 | caliper=24 | diameter=72 | package_type=ROLLS,,PK,26.75,24,72,ROLLS
+Paperboard,grade=PK | width=32.5 | caliper=16 | diameter=60 | package_type=ROLLS,,PK,32.5,16,60,ROLLS
+Paperboard,grade=PK | width=38.5 | caliper=20 | diameter=72 | package_type=ROLLS,,PK,38.5,20,72,ROLLS
+Paperboard,grade=PK | width=38.5 | caliper=24 | diameter=72 | package_type=ROLLS,,PK,38.5,24,72,ROLLS
+Paperboard,grade=PK | width=41 | caliper=14 | diameter=72 | package_type=ROLLS,,PK,41,14,72,ROLLS
+Paperboard,grade=QI | width=23.75 | caliper=20 | diameter=60 | package_type=ROLLS,,QI,23.75,20,60,ROLLS
+Paperboard,grade=QI | width=26.75 | caliper=20 | diameter=60 | package_type=ROLLS,,QI,26.75,20,60,ROLLS
+Paperboard,grade=QI | width=29.375 | caliper=18 | diameter=72 | package_type=ROLLS,,QI,29.375,18,72,ROLLS
+Paperboard,grade=QI | width=41 | caliper=20 | diameter=60 | package_type=ROLLS,,QI,41,20,60,ROLLS

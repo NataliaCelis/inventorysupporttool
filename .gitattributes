@@ -1,0 +1,5 @@
+# Preserve source bytes across checkout platforms.
+"Raw Data/**" -text
+Dataset/**/*.csv -text
+calculator/masters/*.csv -text
+*.csv whitespace=cr-at-eol

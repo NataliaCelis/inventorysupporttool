@@ -1,0 +1,15 @@
+{
+  "demand_coverage": [
+    "2024-01-01",
+    "2026-11-27"
+  ],
+  "delivery_coverage": [
+    "2024-01-01",
+    "2026-11-27"
+  ],
+  "family_price": 929.3072299896754,
+  "family_prices": {
+    "Containerboard": 929.3072299896754,
+    "Paperboard": 1506.9952427258336
+  }
+}
