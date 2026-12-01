@@ -303,8 +303,10 @@ const Charts = (() => {
         "stroke-linejoin": "round",
         opacity: faded ? 0.18 : 1,
       });
+      // Dots only when there is room for them (narrow phone charts would be a blur of dots).
+      const roomy = (f.w - 103) / Math.max(1, rows.length) >= 7;
       for (const r of rows)
-        if (r[k] != null)
+        if (roomy && r[k] != null)
           svgNode(f.svg, "circle", {
             cx: x(r),
             cy: f.Y(r[k]),

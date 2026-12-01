@@ -2915,3 +2915,59 @@ html.compact .sidebar.filters {
     justify-content: flex-start;
   }
 }
+/* Phones: Scenario Comparison as one card per scenario instead of a wide table. */
+@media (max-width: 560px) {
+  .scenario-panel .scroll {
+    overflow: visible;
+  }
+  .scenario-panel table,
+  .scenario-panel tbody,
+  .scenario-panel tr,
+  .scenario-panel td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .scenario-panel thead {
+    display: none;
+  }
+  .scenario-panel tr {
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    background: var(--surface);
+  }
+  .scenario-panel tr.recommended {
+    border-color: var(--brand);
+  }
+  .scenario-panel td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border: 0;
+    text-align: right;
+  }
+  .scenario-panel td::before {
+    content: attr(data-label);
+    color: var(--ink-3);
+    text-align: left;
+    font-family: var(--sans);
+  }
+  .scenario-panel td:first-child {
+    font-weight: 600;
+    font-size: 13px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 2px;
+    text-align: left;
+  }
+  .scenario-panel td:first-child::before {
+    content: none;
+  }
+  .scenario-panel th:nth-child(3),
+  .scenario-panel td:nth-child(3) {
+    display: flex;
+  }
+}

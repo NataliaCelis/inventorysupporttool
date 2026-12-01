@@ -2,6 +2,11 @@
 const $ = (id) => document.getElementById(id);
 // Add ?compact to the URL for a tighter layout that fits one square screenshot.
 if (new URLSearchParams(location.search).has("compact")) document.documentElement.classList.add("compact");
+// Phones: a narrow screen, and a touch screen (where focusing a search box pops up the keyboard).
+const PHONE = matchMedia("(max-width: 560px)").matches,
+  TOUCH = matchMedia("(pointer: coarse)").matches;
+// Phones start the history on the last year; every other screen starts on all dates.
+const START_DATES = () => (PHONE ? { frame: "12" } : {});
 const labels = {
   customer: "Customer",
   sku: "SKU",
@@ -98,7 +103,7 @@ let family = "Containerboard",
   hideEmpty = true,
   result = null,
   applied = [],
-  dates = {},
+  dates = START_DATES(),
   dirty = false;
 let filtersVersion = 0,
   resultVersion = 0,
@@ -722,7 +727,7 @@ function openSkuDialog() {
     menu = { box, toggle, col };
     toggle.setAttribute("aria-expanded", "true");
     placeMenu();
-    box.querySelector("input")?.focus();
+    if (!TOUCH) box.querySelector("input")?.focus();
   }
   function placeMenu() {
     // The menu is fixed-position in the dialog's top layer so the table's scroll box cannot clip it.
@@ -1035,7 +1040,7 @@ function openPopup(k, group, trigger) {
   done.onclick = () => finishPopup(true);
   popup.append(done);
   draw();
-  search.focus();
+  if (!TOUCH) search.focus();
 }
 async function finishPopup(restore = false) {
   if (!activePop) return;
@@ -1780,6 +1785,7 @@ function render(data) {
   }
   const k = PERIOD[period].months;
   const per = (v) => (v == null ? null : v * k);
+  const heads = [...document.querySelectorAll(".scenario-panel thead th")].map((th) => th.textContent.trim());
   for (const row of data?.scenarios || []) {
     const tr = textNode("tr");
     if (row.recommended) tr.className = "recommended";
@@ -1800,7 +1806,11 @@ function render(data) {
       [fmt(row.risk, "%")],
       [dollars(per(row.stockout_month))],
     ];
-    for (const [text, cls] of cells) tr.append(textNode("td", text, cls || ""));
+    for (const [i, [text, cls]] of cells.entries()) {
+      const td = textNode("td", text, cls || "");
+      td.dataset.label = heads[i] || "";   // phones show each scenario as a card of "label: value" rows
+      tr.append(td);
+    }
     body.append(tr);
   }
   renderSources(data);
@@ -1927,7 +1937,7 @@ async function changeFamily(f) {
   hideEmpty = saved ? saved.hideEmpty : true;
   setProducts([]);
   applied = [];
-  dates = saved ? saved.dates : {};
+  dates = saved ? saved.dates : START_DATES();
   loading = true;
   dirty = false;
   $("start").value = saved ? saved.start : "";
@@ -2366,6 +2376,7 @@ horizonSlider.onchange = () => {
 
 // ---------------------------------------------------------------------------------------
 // Plain-language help on each section title.
+if (PHONE) $("sku-scope").open = false;
 const SECTION_HELP = {
   "historical-title":
     "Week by week: release orders, the tons customers took (blue); replenishment orders, the tons restocked into the warehouse (orange); and the inventory level (black). Click a name in the legend to hide or show it; click a line to highlight it.",
