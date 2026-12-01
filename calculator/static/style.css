@@ -2971,3 +2971,17 @@ html.compact .sidebar.filters {
     display: flex;
   }
 }
+/* Phones: the customer / SKU pickers open over the page below instead of being cut off. */
+@media (max-width: 860px) {
+  .sidebar.filters {
+    overflow: visible;
+    position: relative;
+    top: 0;
+    z-index: 25;
+  }
+  .sidebar .popup {
+    z-index: 40;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
